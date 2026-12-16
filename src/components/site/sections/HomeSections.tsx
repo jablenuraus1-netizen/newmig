@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { siteContent } from "@/content/site";
+import { brand, services, type Accent } from "@/content/site";
 import { GlowCard, Reveal } from "../primitives";
-import { SectionTransition } from "../effects";
-import { accentBadgeClasses } from "../accent";
+import { accentClasses } from "../accent";
 
 export function HeroSection({
   paused,
@@ -14,7 +13,7 @@ export function HeroSection({
   return (
     <section id="overview" className="mx-auto max-w-6xl px-6 pt-20 pb-16">
       <div className="flex items-center justify-between gap-4">
-        <p className="eyebrow text-neon-cyan">{siteContent.eyebrow}</p>
+        <p className="eyebrow text-neon-cyan">{brand.tagline}</p>
         <button
           type="button"
           onClick={onToggleMotion}
@@ -24,24 +23,25 @@ export function HeroSection({
         </button>
       </div>
       <h1 className="mt-5 max-w-4xl text-4xl font-semibold tracking-tight sm:text-6xl">
-        <span className="text-gradient">{siteContent.heroTitle}</span>
+        <span className="text-gradient">{brand.name} — Search &amp; Growth Engine</span>
       </h1>
       <p className="mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-        {siteContent.heroSubtitle}
+        Map semantic authority, capture generative answer surfaces, and track measurable search
+        outcomes across channels.
       </p>
       <div className="mt-8 flex flex-wrap gap-4">
-        <SectionTransition
+        <a
           href="#capabilities"
           className="bg-gradient-neon rounded-xl px-5 py-3 text-sm font-semibold text-primary-foreground"
         >
           Explore capabilities
-        </SectionTransition>
-        <SectionTransition
+        </a>
+        <a
           href="#contact"
           className="rounded-xl border border-border bg-card/70 px-5 py-3 text-sm font-medium text-foreground hover:bg-secondary/60"
         >
           Request audit demo
-        </SectionTransition>
+        </a>
       </div>
     </section>
   );
@@ -54,15 +54,21 @@ export function CapabilitiesSection() {
         <h2 className="text-2xl font-semibold sm:text-3xl">Core Search Systems</h2>
       </Reveal>
       <div className="mt-6 grid gap-6 md:grid-cols-3">
-        {siteContent.pillars.map((item) => (
-          <GlowCard key={item.title} accent={item.accent}>
-            <span className={`inline-block rounded-md border px-2.5 py-1 font-mono text-xs ${accentBadgeClasses[item.accent]}`}>
-              {item.accent.toUpperCase()}
-            </span>
-            <h3 className="mt-4 text-lg font-semibold">{item.title}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
-          </GlowCard>
-        ))}
+        {services.slice(0, 3).map((item) => {
+          const tone: Accent = item.accent;
+          const badge = accentClasses[tone];
+          return (
+            <GlowCard key={item.title} className={badge.glow}>
+              <span
+                className={`inline-block rounded-md border px-2.5 py-1 font-mono text-xs ${badge.border} ${badge.bg} ${badge.text}`}
+              >
+                {tone.toUpperCase()}
+              </span>
+              <h3 className="mt-4 text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
+            </GlowCard>
+          );
+        })}
       </div>
     </section>
   );
@@ -74,9 +80,11 @@ export function ContactDemoSection() {
 
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6 pt-12 pb-24">
-      <GlowCard accent="cyan" className="max-w-2xl">
+      <GlowCard className={`max-w-2xl ${accentClasses.cyan.glow}`}>
         <h2 className="text-xl font-semibold">Workspace Preview Request</h2>
-        <p className="mt-1 text-xs text-muted-foreground">{siteContent.contactNotice}</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Demo mode: no backend mailer is connected yet; submissions stay local in your browser.
+        </p>
         <form
           className="mt-4 flex flex-col gap-3 sm:flex-row"
           onSubmit={(e) => {
